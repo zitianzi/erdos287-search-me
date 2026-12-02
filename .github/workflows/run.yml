@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        n1: [12, 13, 14, 15]
+        n1: [14]
       fail-fast: false
 
     steps:
