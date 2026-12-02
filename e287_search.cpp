@@ -59,6 +59,10 @@ int dfs(int d, long double rem, vector<int>& path, ThreadContext& ctx, steady_cl
         }
     }
     ctx.dead.insert(h);
+    // 错题本超过 4000 万条就清空，防止内存撑爆 GitHub 的机器
+    if (ctx.dead.size() > 40000000) {
+        ctx.dead.clear();
+    }
     return 0;
 }
 
