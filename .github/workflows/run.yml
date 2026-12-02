@@ -10,7 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        n1: [14]
+        # 两台机器并行：分别计算 15->16 和 15->17
+        include:
+          - n1: 15
+            next: 16
+          - n1: 15
+            next: 17
       fail-fast: false
 
     steps:
@@ -19,7 +24,7 @@ jobs:
     - name: Compile C++ Code
       run: |
         g++ -O3 -march=native -fopenmp e287_search.cpp -o e287_search \
-        -DSTART_MIN=${{ matrix.n1 }} -DSTART_MAX=${{ matrix.n1 }}
+        -DSTART_MIN=${{ matrix.n1 }} -DSTART_MAX=${{ matrix.n1 }} -DFORCE_NEXT=${{ matrix.next }}
         
     - name: Run Search
       run: |
